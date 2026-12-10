@@ -48,7 +48,7 @@ Social constructionism? Sociology of knowledge? Science, research, and academia 
 
 # Methods
 
-A systemic literature review was conducted using the University of Toronto's LibrarySearch feature. "esports" or "e-sports" as keywords. Peer-reviewed original research papers only. Tagged as English via the language filter. The results were exported as .bib files to collect metadata. A total of 4288 papers were collected as of December 4, 2026.
+A systemic literature review was conducted using the University of Toronto's LibrarySearch feature. "esports" or "e-sports" as keywords. Peer-reviewed original research papers only. Tagged as English via the language filter. The results were exported as .bib files to collect metadata. A total of 4288 papers were collected as of December 3, 2026.
 
 ## Cleaning
 

@@ -3,7 +3,7 @@ library(jsonlite)
 library(cld2)
 
 #import bibtex json file
-body <- fromJSON("~/esports-lit-review/bibliography.json", flatten = TRUE)
+body <- fromJSON("~/esports-lit-review/data/bibliography.json", flatten = TRUE)
 
 #broad journal freq table
 journalappear <- table(body$fields.journal)
