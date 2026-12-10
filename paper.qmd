@@ -35,15 +35,14 @@ Esports, legitimisation, sportification, and academia. How is esports theorised 
 
 *How is esports research currently being conceptualised?*
 
-The Routledge Handbook of Esports is evil and I hate it
+- The Routledge Handbook of Esports and its framework
+- ROMChip article: moving from sociology, STS, cultural and games studies to new fields with an economic lean; a feeling of "re-inventing" or "rediscovering" esports for the millionth time. 
 
 - Existing lit reviews
   - Scoping literature reviews:
   - Reitman et al. - seven fields, with specific ideas within each
   - Specific topics - gamblification, sportification, sports performance
   - Bibliometric approaches
-
-- ROMChip article: moving from sociology, STS, cultural and games studies to new fields with an economic lean; a feeling of "re-inventing" or "rediscovering" esports for the millionth time. 
 
 Social constructionism? Sociology of knowledge? Science, research, and academia itself constructing understandings of the topic of interest?
 
@@ -73,7 +72,7 @@ A final total of (papers) were collected for analysis. published between 2011 an
 
 ## Per Keyword
 
-##Thematic Analysis
+## Thematic Analysis
 
 # Discussion
 
