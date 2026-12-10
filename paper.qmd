@@ -2,10 +2,10 @@
 title: "Esports Research: A Scoping Review"
 subtitle: "Analysis of Esports Research Topics 2012-2026"
 author: Lewis Sang
-thanks: "The code and datasets used in this paper are available at https://github.com/shadowmisstep/esports-literature"
+thanks: "The code and datasets used in this paper are available at https://github.com/shadowmisstep/esports-lit-review"
 date: 2026-12-11
 date-format: long
-abstract: "Esports literature is stupid and sucks and I hate all of it. I'm about to spend so many words complaining about how much I fucking hate esports literature and its growing focus on legitimising stupid shit which is mostly like. Gender and bodies and quantification (evil style). Yay!"
+abstract: "Esports literature is stupid and sucks and I hate all of it. I'm about to spend so many words complaining about how much I hate esports literature and its growing focus on legitimising stupid things which is mostly like. Gender and bodies and quantification (evil style). Yay!"
 toc: true
 # bibliography: references.bib
 format: pdf
@@ -27,25 +27,43 @@ library(cld2)
 
 # Introduction
 
-Esports is. Stupid. But! It makes lots of money. While competitive video gaming has existed since the arcade, there has been a significant rise in interest academically in the concept. I think you can argue this can be traced back to the significant investment of venture capital and the rise of esports during COVID.
+Esports is. Stupid. But! It makes lots of money. While competitive video gaming has existed since the arcade, there has been a significant rise in interest academically in the concept over the past decade. I think you can argue this can be traced back to the significant investment of venture capital and the rise of esports during COVID.
 
-Esports, legitimisation, and academia. How is esports theorised within the lens of academic publishing, and what does that suggest about the field? What is of interest to researchers?
+Esports, legitimisation, sportification, and academia. How is esports theorised within the lens of academic publishing, and what does that suggest about the field? What is of interest to researchers?
 
 # Background Literature
 
+The Routledge Handbook of Esports is evil and I hate it
+
 - Existing lit reviews
-- Existing calls to research
-- Research and academia as part of the formulation of the public discourse?
+  - Scoping literature reviews:
+  - Reitman et al. - seven fields, with specific ideas within each
+  - Specific topics - gamblification, sportification, sports performance
+  - Bibliometric approaches
+
+The evolution of esports research
+
+- ROMChip article: moving from sociology, STS, cultural and games studies to new fields with an economic lean; a feeling of "re-inventing" or "rediscovering" esports for the millionth time. 
+
+Social constructionism? Sociology of knowledge? Science, research, and academia itself constructing understandings of the topic of interest?
 
 # Methods
 
-## Literature Review
+A systemic literature review was conducted using the University of Toronto's LibrarySearch feature. "esports" or "e-sports" as keywords. Peer-reviewed original research papers only. Tagged as English via the language filter. The results were exported as .bib files to collect metadata. A total of 4288 papers were collected as of December 4, 2026.
 
-### Corpus Selection
+## Cleaning
 
-### Cleaning
+Title, authors, journal, abstract, keywords, date of publication were isolated. The `cld2` package was used to identify the language of the article title, abstract, and keywords. Only articles where all of these sections were identified as English were included in the final corpus. Papers with a publication date of 2027 were removed.
+
+When further cleaning to conduct analysis, keywords were separated into two broad categories - fields of study (e.g. Computer Science, Social Science, etc.) and topics (e.g. computer games, live streaming). Esports and variations of the spelling of esports (esports, eSports, e-sports, etc.) were also removed from keyword analysis.
+
+## Thematic Analysis
+
+Papers tagged with the 15(?) most popular fields were separated and a broad thematic analysis was conducted. (I will do this. I haven't done this yet for the sake of the draft.)
 
 # Results
+
+A final total of (papers) were collected for analysis. published between 2011 and 2026.  
 
 ## Per Year
 
@@ -54,3 +72,15 @@ Esports, legitimisation, and academia. How is esports theorised within the lens 
 ## Per Field
 
 ## Per Keyword
+
+##Thematic Analysis
+
+# Discussion
+
+# Limitations and Further Research
+
+LibrarySearch via U of T is not a comprehensive tool for the existing literature, obviously. I think a better systemic review would feature several popular academic databases. Peer reviewed papers only also doesn't explore well-known existing research in books and book chapters, which are getting more popular over the years. English-only neglects broader histories in esports, especially in Asia and Latin America. "Esports" as a term also does not encompass the entire history of competitive video gaming. Studying only "esports" as a keyword or topic may not be emblematic of the true scope of esports research, especially those that happened before 2010. 
+
+Analytically, field and keyword overlap (ie papers being counted twice) were not accounted for, though it's likely happening. This may inflate numbers for certain fields, and I'm not really familiar with keyword systems to know if this is true. Do people SEO farm on academic papers? Further, there are likely still some non-English papers in the corpus, and some are missing keywords or other forms of categorisation. Only analysis the metadata instead of the abstract or full-text is likely missing some nuance or aspect of the research.
+
+Potential research opportunities include some type of topic modelling or bibliometric work. More specifically, it would be interesting to see the most popular citations 2 to 3 years out from the initial one conducted in 2024. Who or what is influential in the research? How has this evolved?
