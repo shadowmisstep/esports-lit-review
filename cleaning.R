@@ -9,7 +9,9 @@ body <- fromJSON("~/esports-lit-review/bibliography.json", flatten = TRUE)
 journalappear <- table(body$fields.journal)
 
 #filtering for english only papers (some success)
-bodylang <- cbind(body, detect_language(body$fields.title), detect_language(body$fields.keywords))
+bodylang <- cbind(body, detect_language(body$fields.abstract), 
+                  detect_language(body$fields.title), 
+                  detect_language(body$fields.keywords))
 
 bodylang <-
   bodylang |>
@@ -24,21 +26,85 @@ bodylang_english <-
   filter_out(fields.journal == "Apunts. educació física i esports") |>
   filter_out(fields.journal == "Apunts : educación física y deportes")
 
+#broad journal freq table english only
+journalappear <- table(bodylang_english$fields.journal)
+journalappear <- as.data.frame(journalappear)
+journalappear <- sort(journalappear, decreasing = TRUE)
+
 #cleaning out keywords and creating corpus
-keywords <- select(body, fields.keywords)
-keywords |> separate_wider_delim(cols = fields.keywords, delim = " ; ", names_sep = "keyword", too_few = "align_start")
-keywordmelt <- keywords |> pivot_longer(
-  +     everything(),
-  +     cols_vary = "slowest", values_drop_na = TRUE)
+keywords <- select(bodylang_english, fields.keywords)
+keywords <- keywords |> separate_wider_delim(cols = fields.keywords, 
+                                             delim = " ; ", 
+                                             names_sep = "keyword", 
+                                             too_few = "align_start")
+keywordmelt <- keywords |> pivot_longer(everything(), 
+                                        cols_vary = "slowest",
+                                        values_drop_na = TRUE)
+
+# sort keyword by general frequency
 keywordfreq <- table(keywordmelt$value)
+# keywordfreq <- sort(keywordfreq, decreasing = TRUE)
+keywordfreq <- as.data.frame(keywordfreq) |> 
+  rename(keyword = `Var1`,
+         count = `Freq`)
+
+#keywords that aren't just fields
+topics <- keywordfreq |>
+  filter_out(keyword == "Social Sciences" | 
+               keyword == "Science & Technology" | 
+               keyword == "Life Sciences & Biomedicine" | 
+               keyword == "Psychology" | 
+               keyword == "Hospitality Leisure Sport & Tourism" | 
+               keyword == "Sport Sciences" | 
+               keyword == "Business & Economics" | 
+               keyword == "Computer Science" | 
+               keyword == "Psychology Multidisciplinary" | 
+               keyword == "Sociology"|
+               keyword == "Engineering" |
+               keyword == "Social Sciences - Other Topics" |
+               keyword == "Physiology" |
+               keyword == "Psychology Applied" |
+               keyword == "Esports" | keyword == "esports" | keyword == "eSports")
 
 # creating a timeline of keywords to track over time
-timeline <- select(bodylang_english, c("key", "fields.keywords", "fields.year"))
-timeline <- timeline |> separate_wider_delim(cols = fields.year, delim = "-", names = c("year", "month", "date"), too_few = "align_start")
+timeline <- select(bodylang_english, c("key", "fields.year", "fields.journal", "fields.keywords"))
+timeline <- timeline |> separate_wider_delim(cols = fields.year, 
+                                             delim = "-", names = c("year", "month", "date"), 
+                                             too_few = "align_start")
+yearly <- table(timeline$year) # general annual # of publications
+timekey <- timeline |> separate_wider_delim(cols = fields.keywords, 
+                                            delim = " ; ", 
+                                            names_sep = "keyword", 
+                                            too_few = "align_start")
+
+#creating a dataset that tracks keyword appearance by year
+timekey1 <- timekey |> pivot_longer(cols = starts_with("fields.keywordskeyword"), 
+                                    values_to = "keyword", 
+                                    values_drop_na = TRUE) |> 
+  select(c("year", "keyword"))
+keywordtrend <- table(timekey1$year, timekey1$keyword)
+
+field <- timekey1 |> filter(keyword == "Social Sciences" | 
+                              keyword == "Science & Technology" | 
+                              keyword == "Life Sciences & Biomedicine" | 
+                              keyword == "Psychology" | 
+                              keyword == "Hospitality Leisure Sport & Tourism" | 
+                              keyword == "Sport Sciences" | 
+                              keyword == "Business & Economics" | 
+                              keyword == "Computer Science" | 
+                              keyword == "Psychology Multidisciplinary" | 
+                              keyword == "Sociology"|
+                              keyword == "Engineering" |
+                              keyword == "Social Sciences - Other Topics" |
+                              keyword == "Physiology" |
+                              keyword == "Psychology Applied")
+fieldstrend <- table(field$year, field$keyword) 
+fieldstrend <- as.data.frame(fieldstrend) |> 
+  rename(year = `Var1`, topic = `Var2`, count = `Freq`) |> 
+  group_by(year) |> 
+  mutate(percent = count/sum(count))
 
 # to do:
 ## cleaning out the non-english papers (they still exist)
 ### filter(journalappear, journal != c("Apunts Educació Física i Esports", "Ciencia y deporte (Camagüey, Cuba)", "Revista de Educação Física (Rio de Janeiro. 1932)", "Apunts : educación física y deportes", "Apunts. educació física i esports", "E-motion (Huelva, Spain)", "E-balonmano.com", "Revista da educação física", "Lúdica pedagógica : medio de comunicación de la Facultad de Educación Física de la U.P.N", "Revista Intercontinental de Gestão Desportiva", "Revista de investigación en actividades acuáticas", "Materiales para la historia del deporte", "Educación física y deporte", "Conexões (Universidade Estadual de Campinas. Faculdade de Educação Física)", "Actividad física y deporte", "Journal of Korea Game Society", "Revista internacional de ciencias del deporte", "Sport TK (Internet)", "SosQuua : revista especializada en gastronomía", "Sportis (A Coruña)", "Revista de Psicología Aplicada al Deporte y al Ejercicio Físico (Online)", "Motricidade", "Teorìâ ta metodika fìzičnogo vihovannâ", "JOURNAL OF THE KOREA CONTENTS ASSOCIATION", "Movimento (Porto Alegre, Brazil)", "Procedia computer science", "Revista Tecnologia e Sociedade", "Sloboz͡h︡ansʹkyĭ naukovo-sportyvnyĭ visnyk", "Физическая культура. Спорт. Туризм. Двигательная рекреация", "Acta Universitatis Lodziensis. Folia sociologica"))
 ## dates + timelines, either for keywords and/or journals
-## title freq tables + collocates?
-## mostly just doing this via voyant sorry Rohan
