@@ -35,7 +35,7 @@ Esports, legitimisation, sportification, and academia. How is esports theorised 
 
 *How is esports research currently being conceptualised?*
 
-- The Routledge Handbook of Esports and its framework
+- The Routledge Handbook of Esports and its research framework
 - ROMChip article: moving from sociology, STS, cultural and games studies to new fields with an economic lean; a feeling of "re-inventing" or "rediscovering" esports for the millionth time. 
 
 - Existing lit reviews
@@ -52,7 +52,7 @@ A systemic literature review was conducted using the University of Toronto's Lib
 
 ## Cleaning
 
-Title, authors, journal, abstract, keywords, date of publication were isolated. The `cld2` package was used to identify the language of the article title, abstract, and keywords. Only articles where all of these sections were identified as English were included in the final corpus. Papers with a publication date of 2027 were removed.
+Title, authors, journal, abstract, keywords, date of publication were isolated. The `cld2` package was used to identify the language of article titles, abstracts, and keywords. Only articles where all of these sections were identified as English were included in the final corpus. Papers with a publication date of 2027 were removed.
 
 When further cleaning to conduct analysis, keywords were separated into two broad categories - fields of study (e.g. Computer Science, Social Science, etc.) and topics (e.g. computer games, live streaming). Esports and variations of the spelling of esports (esports, eSports, e-sports, etc.) were also removed from keyword analysis.
 
@@ -62,13 +62,77 @@ Papers tagged with the 15(?) most popular fields were separated and a broad them
 
 # Results
 
-A final total of (papers) were collected for analysis. published between 2011 and 2026.  
+A final total of 1925 papers were collected for analysis, published between 2009 and 2026.
+
+``` {r} 
+#| label: tbl-sample
+#| tbl-cap: "Collected Metadata"
+#| echo: false
+#| message: false
+#| warning: false
+
+corpus <- read_csv("~/esports-lit-review/data/english_corpus.csv")
+
+kable(head(corpus[, c(5,9,10,15,17,18)], n=0), format = "pipe", col.names = c("Title", "Authors", "Keywords", "Journal", "Publication Date", "Abstract"))
+
+```
 
 ## Per Year
 
+The first paper in the corpus was published in 2009. There has been an exponential amount of growth in publications starting from 2015, with a significant rise in publications starting from 2020 [@fig-annual]. This can be partially be attributed to the COVID-19 pandemic and esports as an alternative entertainment product with the loss of in-person sport events. I don't know if I can immediately justify the 25/26 jumps as much?
+
+``` {r}
+#| label: fig-annual
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-cap: Annual number of esports publications 
+
+timeline <- read_csv("~/esports-lit-review/data/timeline.csv")
+
+ggplot(subset(timeline, year != c("NA")), aes(year)) + 
+  geom_bar() +
+  theme_classic() +
+  xlab("Year") +
+  ylab("Publications") +
+  ylim(c(0,400)) +
+  xlim(c(2008, 2027))
+
+```
+
 ## Per Journal
 
+The three most popular journals - *Frontiers in Psychology*, *Frontiers in sports and active living*, *Computers in human behavior* - publish psychological research. These three comprise a majority of publications in the corpus [@fig-journal]. In the total number of journals that feature at least ten or more publications on esports (35), 15 are related to the study of sport, seven explicitly study psychology or human behaviour, and eight focus on game studies.
+
+``` {r}
+#| label: fig-journal
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-cap: Esport publications per journal (minimum 10 articles) 
+
+journalappear <- read_csv("~/esports-lit-review/data/journal_frequency.csv")
+
+ggplot(subset(journalappear, count >= 10), aes(x=journal, y=count, fill = journal)) + 
+  geom_col() + 
+  coord_flip() +
+  theme_classic() +
+  xlab("Journal") +
+  ylab ("Papers Published") +
+  scale_y_continuous(breaks = seq(0, 80, by = 10)) +
+  paletteer::scale_fill_paletteer_d("Polychrome::palette36") +
+  theme(legend.position = "none", axis.text.y = element_text(size = 6))
+
+```
+
+
 ## Per Field
+
+``` {r}
+
+
+
+```
 
 ## Per Keyword
 
@@ -78,8 +142,8 @@ A final total of (papers) were collected for analysis. published between 2011 an
 
 # Limitations and Further Research
 
-LibrarySearch via U of T is not a comprehensive tool for the existing literature, obviously. I think a better systemic review would feature several popular academic databases. Peer reviewed papers only also doesn't explore well-known existing research in books and book chapters, which are getting more popular over the years. English-only neglects broader histories in esports, especially in Asia and Latin America. "Esports" as a term also does not encompass the entire history of competitive video gaming. Studying only "esports" as a keyword or topic may not be emblematic of the true scope of esports research, especially those that happened before 2010. 
+LibrarySearch via U of T is not a comprehensive tool for finding the existing literature, obviously. I think a better systemic review would feature several popular academic databases. Peer reviewed papers only also doesn't explore well-known existing research in books and book chapters, which are getting more popular over the years. English-only neglects broader histories in esports, especially in Asia and Latin America. "Esports" as a term also does not encompass the entire history of competitive video gaming. Studying only "esports" as a keyword or topic may not be emblematic of the true scope of esports research, especially those that happened before 2010. 
 
-Analytically, field and keyword overlap (ie papers being counted twice) were not accounted for, though it's likely happening. This may inflate numbers for certain fields, and I'm not really familiar with keyword systems to know if this is true. Do people SEO farm on academic papers? Further, there are likely still some non-English papers in the corpus, and some are missing keywords or other forms of categorisation. Only analysing the metadata instead of the abstract or full-text is likely missing some nuance or aspect of the research.
+Analytically, field and keyword overlap (ie papers being counted twice) was not accounted for, though it's likely happening. This may inflate numbers for certain fields, and I'm not really familiar with keyword systems to know if this is true. Do people SEO farm on academic papers? Further, there are likely still some non-English papers in the corpus, and some are missing keywords or other forms of categorisation. Only analysing the metadata instead of the abstract or full-text is likely missing some nuance or aspect of the research.
 
 Potential further research opportunities include some type of topic modelling or bibliometric work. More specifically, it would be interesting to see the most popular citations 2 to 3 years out from the initial one conducted in 2024. Who or what is influential in the research? How has this evolved?
