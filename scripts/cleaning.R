@@ -97,7 +97,6 @@ timekey1 <- timekey |> pivot_longer(cols = starts_with("fields.keywordskeyword")
                                     values_to = "keyword", 
                                     values_drop_na = TRUE) |> 
   select(c("year", "keyword"))
-keywordtrend <- table(timekey1$year, timekey1$keyword)
 
 field <- timekey1 |> filter(keyword == "Social Sciences" | 
                               keyword == "Science & Technology" | 
@@ -119,8 +118,30 @@ fieldstrend <- as.data.frame(fieldstrend) |>
   group_by(year) |> 
   mutate(percent = count/sum(count))
 
+topicstrend <- table(timekey1$year, timekey1$keyword)
+topicstrend <- topicstrend |>
+  as.data.frame() |>
+  rename(year = `Var1`, keyword = `Var2`, count = `Freq`) |> 
+  filter(keyword == "Computer & video games" | 
+               keyword == "Technology" | 
+               keyword == "Humans" | 
+               keyword == "Sports" | 
+               keyword == "Games" | 
+               keyword == "Communication" | 
+               keyword == "Male" | 
+               keyword == "Athletes" | 
+               keyword == "Exercise" | 
+               keyword == "Social Networks"|
+               keyword == "Tournaments & championships" |
+               keyword == "Female" |
+               keyword == "Cognitive ability" |
+               keyword == "Internet") |>
+  group_by(year) |> 
+  mutate(percent = count/sum(count))
+
 write.csv(field, "~/esports-lit-review/data/field_frequency.csv")
 write.csv(fieldstrend, "~/esports-lit-review/data/field_frequency_yearly.csv")
+write.csv(topicstrend, "~/esports-lit-review/data/topics_frequency_yearly.csv")
 
 # to do:
 ## cleaning out the non-english papers (they still exist)

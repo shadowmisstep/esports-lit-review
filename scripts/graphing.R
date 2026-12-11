@@ -26,10 +26,26 @@ ggplot(subset(topics, count >= 75), aes(x = keyword, y = count)) +
   xlab("Keyword") +
   ylab("Articles")
 
+ggplot(subset(topicstrend), aes(x=year, y=count)) + 
+  geom_line(aes(group = keyword, color = keyword)) +
+  theme_classic() +
+  theme(axis.text.x = element_text(size = 7),
+        legend.title = element_blank(),
+        legend.position = c(0.25, 0.6),
+        legend.background = element_rect(fill = "white")) +
+  paletteer::scale_fill_paletteer_d("Polychrome::palette36") +
+  xlab("Year") +
+  ylab("% of Total Articles / Year") +
+  ylim(c(0,100)) +
+  xlim(c("2009", "2010", "2011", "2012", "2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"))
+
 # fields frequency bar chart
 ggplot(field, aes(keyword)) +
   geom_bar() +
-  theme_classic()
+  theme_classic() +
+  theme(axis.text.x = element_text(size = 6, angle = 90, hjust=1, vjust = 0.4)) +
+  xlab("Field of Study") +
+  ylab("Articles")
 
 # annual publications (remove NA)
 ggplot(subset(timeline, year != c("NA")), aes(year)) + 
@@ -41,9 +57,17 @@ ggplot(subset(timeline, year != c("NA")), aes(year)) +
   xlim(c(2008, 2027))
   
 
-#topic via keyword freq over year (with colouring)
-ggplot(subset(fieldstrend, year != "2027"), aes(x=year, y=percent)) + 
-  geom_line(aes(group = topic, color = topic))
+#topic via field freq over year (with colouring)
+ggplot(subset(fieldstrend), aes(x=year, y=percent)) + 
+  geom_line(aes(group = topic, color = topic)) +
+  theme_classic() +
+  theme(legend.title = element_blank()) +
+  ylim(c(0,1)) +
+  xlim(c(2009, 2026))
+
 
 ggplot(subset(fieldstrend, year != "2027"), aes(x = year, y = count, fill = topic)) + 
   geom_col()
+
+
+
